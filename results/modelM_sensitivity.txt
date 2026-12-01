@@ -1,0 +1,1 @@
+max relative change of q_hom (p=0.05) under displacement 1e-6..1e-8 and rtol 1e-10..1e-12: 6.462e-12

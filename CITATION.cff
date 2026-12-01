@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this code and data, please cite it as below."
+title: "Code, data and results for: A Bogdanov-Takens-type singular bifurcation in planar quasilinear differential-algebraic equations"
+authors:
+  - family-names: Madhyannapu
+    given-names: Sri Venkata Durga Sudarsan
+    orcid: "https://orcid.org/0009-0001-2126-6428"
+    affiliation: "Dr. RVR NRI Institute of Technology (Deemed to be University), India"
+license: MIT
+type: software
