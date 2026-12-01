@@ -8,3 +8,5 @@ authors:
     affiliation: "Dr. RVR NRI Institute of Technology (Deemed to be University), India"
 license: MIT
 type: software
+doi: 10.5281/zenodo.24729983
+repository-code: "https://github.com/msvdsudarsan/singular-bt-dae-ejqtde"
