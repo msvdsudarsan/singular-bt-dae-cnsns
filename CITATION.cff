@@ -8,6 +8,7 @@ authors:
     affiliation: "Dr. RVR NRI Institute of Technology (Deemed to be University), India"
   - family-names: Subbarao
     given-names: Kankipati
+    orcid: "https://orcid.org/0009-0000-3953-2950"
     affiliation: "Dr. RVR NRI Institute of Technology (Deemed to be University), India"
   - family-names: Lanka
     given-names: Swetha
@@ -20,7 +21,8 @@ authors:
     affiliation: "Sri Vasavi Engineering College, Tadepalligudem, India"
   - family-names: Thippisetti
     given-names: D. R. Krishna
-    affiliation: "Sri Vasavi Engineering College, Tadepalligudem, India"
+    orcid: "https://orcid.org/0009-0006-8214-9408"
+    affiliation: "Sri Vasavi Engineering College (Autonomous), Tadepalligudem, India"
 license: MIT
 type: software
 doi: 10.5281/zenodo.24729983
