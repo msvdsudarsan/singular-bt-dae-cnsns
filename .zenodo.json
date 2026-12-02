@@ -2,7 +2,38 @@
   "title": "Code, data and results for: A Bogdanov-Takens-type singular bifurcation in planar quasilinear differential-algebraic equations",
   "upload_type": "software",
   "description": "Python code, numerical data and logs that regenerate every table and figure of the paper on a Bogdanov-Takens-type singular bifurcation in planar quasilinear differential-algebraic equations, with a voltage-collapse application.",
-  "creators": [{"name": "Madhyannapu, Sri Venkata Durga Sudarsan", "affiliation": "Dr. RVR NRI Institute of Technology (Deemed to be University), India", "orcid": "0009-0001-2126-6428"}],
+  "creators": [
+    {
+      "name": "Madhyannapu, Sri Venkata Durga Sudarsan",
+      "affiliation": "Dr. RVR NRI Institute of Technology (Deemed to be University), India",
+      "orcid": "0009-0001-2126-6428"
+    },
+    {
+      "name": "Subbarao, Kankipati",
+      "affiliation": "Dr. RVR NRI Institute of Technology (Deemed to be University), India"
+    },
+    {
+      "name": "Lanka, Swetha",
+      "affiliation": "Sir C. R. Reddy College of Engineering (Autonomous), Eluru, India"
+    },
+    {
+      "name": "Sajja, Venkata Subrahmanyam",
+      "affiliation": "Koneru Lakshmaiah Education Foundation, Guntur, India"
+    },
+    {
+      "name": "Suresh, Moganti Satya",
+      "affiliation": "Sri Vasavi Engineering College, Tadepalligudem, India"
+    },
+    {
+      "name": "Thippisetti, D. R. Krishna",
+      "affiliation": "Sri Vasavi Engineering College, Tadepalligudem, India"
+    }
+  ],
   "license": "MIT",
-  "keywords": ["differential-algebraic equations", "singularity-induced bifurcation", "Bogdanov-Takens bifurcation", "voltage collapse"]
+  "keywords": [
+    "differential-algebraic equations",
+    "singularity-induced bifurcation",
+    "Bogdanov-Takens bifurcation",
+    "voltage collapse"
+  ]
 }
