@@ -30,7 +30,7 @@ The network data of the IEEE 14-bus case used for the calibrated equivalent are 
 
 ## Citation
 
-See `CITATION.cff`. A version DOI will be added here after the first archived release.
+See `CITATION.cff`. The version-specific DOI will be added here after the first CNSNS release is archived in Zenodo.
 
 ## Authors
 
