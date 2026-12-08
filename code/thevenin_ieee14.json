@@ -1,0 +1,8 @@
+{
+ "ext_bus": 14,
+ "R": 0.09006666081087021,
+ "X": 0.21288699943957523,
+ "Qd": 0.05,
+ "Pd": 0.149,
+ "source": "MATPOWER/PYPOWER case14 branch data; Thevenin impedance seen from bus 14, generator buses as ideal voltage sources; produced by thevenin14.py"
+}

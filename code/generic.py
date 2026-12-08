@@ -3,11 +3,12 @@
 The point (xs,ys; a0,b0) is the root of g = f1 = f2 = f1x = 0 (found numerically from a starting guess).
 Parameter a moves the regular equilibrium away from the singular curve (delta ~ |a-a0|), b is the damping-type parameter
 (nu = d f1x / d b).  Desingularised field:  x' = f1,  y' = g f2.
-Three predictions of the paper are tested:
- (i)   T_hom/delta        -> -(2/7) B        (trace of the desingularised Jacobian at e on the loop)
- (ii)  (b_hom-b0)/(b_Hopf-b0) -> 6/7
- (iii) (b_Hopf-b0)/delta  -> 2 B / nu
-with delta = half the distance between the singular curve and the regular equilibrium, measured in x."""
+Three predictions are tested:
+ (i)   trJ_hom / delta_hom -> -(2/7) B   (trJ_hom = trace of the desingularised Jacobian at e at the homoclinic parameter)
+ (ii)  (b_hom-b0)/(b_Hopf-b0) -> 6/7      (physical-parameter ratio; needs the pullback conditions of the paper)
+ (iii) (b_Hopf-b0)/delta_Hopf -> 2 B / nu
+delta = half the distance between the singular curve and the regular equilibrium, measured in x; it is evaluated at the
+Hopf parameter (delta_hopf) and at the homoclinic parameter (delta_hom), and each diagnostic uses its own value."""
 import numpy as np, sympy as sp, warnings
 from scipy.optimize import fsolve, brentq
 from scipy.integrate import solve_ivp
@@ -94,12 +95,13 @@ class Gen:
         return np.nan
 
     def row(self, da):
-        """one parameter value a = a0 + da: delta, Hopf and loop values, and the three ratios."""
+        """one parameter value a = a0 + da: both distances, Hopf and loop values and the three diagnostics."""
         a = self.a0 + da
         bH = self.b_hopf(a)
         bh = self.b_hom(a, bH)
-        dl = self.delta(a, bH)
-        T = self.trace(a, bh)
+        dH = self.delta(a, bH)
+        trJ = self.trace(a, bh)
         dh = self.delta(a, bh)
-        return dict(da=da, delta=dl, bH=bH - self.b0, bh=bh - self.b0,
-                    ratio=(bh - self.b0) / (bH - self.b0), slope=(bH - self.b0) / dl, Thom=T / dh)
+        return dict(da=da, delta_hopf=dH, delta_hom=dh, bH=bH - self.b0, bh=bh - self.b0,
+                    ratio=(bh - self.b0) / (bH - self.b0), slope=(bH - self.b0) / dH,
+                    trJ_hom=trJ, trJ_over_delta_hom=trJ / dh)

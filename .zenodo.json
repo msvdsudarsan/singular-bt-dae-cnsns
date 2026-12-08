@@ -1,17 +1,12 @@
 {
-  "title": "Code, data and results for: A Bogdanov-Takens-type singular bifurcation in planar quasilinear differential-algebraic equations",
+  "title": "Code, data and results for: Nilpotent singular saddle-node in planar quasilinear differential-algebraic equations",
   "upload_type": "software",
-  "description": "Python code, numerical data and logs that regenerate every table and figure of the paper on a Bogdanov-Takens-type singular bifurcation in planar quasilinear differential-algebraic equations, with a voltage-collapse application.",
+  "description": "Python code, numerical data and logs that regenerate every table and figure of the paper on the nilpotent singular saddle-node in planar quasilinear differential-algebraic equations (Bogdanov-Takens unfolding and voltage-collapse oscillations).",
   "creators": [
     {
       "name": "Madhyannapu, Sri Venkata Durga Sudarsan",
       "affiliation": "Dr. RVR NRI Institute of Technology (Deemed to be University), India",
       "orcid": "0009-0001-2126-6428"
-    },
-    {
-      "name": "Subbarao, Kankipati",
-      "affiliation": "Dr. RVR NRI Institute of Technology (Deemed to be University), India",
-      "orcid": "0009-0000-3953-2950"
     },
     {
       "name": "Lanka, Swetha",
@@ -27,6 +22,11 @@
       "name": "Suresh, Moganti Satya",
       "affiliation": "Sri Vasavi Engineering College, Tadepalligudem, India",
       "orcid": "0009-0004-5942-5748"
+    },
+    {
+      "name": "Subbarao, Kankipati",
+      "affiliation": "Dr. RVR NRI Institute of Technology (Deemed to be University), India",
+      "orcid": "0009-0000-3953-2950"
     },
     {
       "name": "Thippisetti, D. R. Krishna",

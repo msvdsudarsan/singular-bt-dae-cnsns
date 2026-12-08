@@ -1,5 +1,5 @@
 """Model M:  x' = y + b x^2,  y' = (x-p)(x + d y - q)   (desingularised form of
-(x-p) x_t = y + b x^2,  y_t = (x-p)(x + d y - q) - time reparametrised by dt = (x-p) dtau ... see the paper).
+(x-p) x_t = y + b x^2,  y_t = (x-p)(x + d y - q) - time reparametrised by dt = (x-p) dtau ... see manuscript).
 In the DAE chart: g = x-p, f1 = y + b x^2, f2 = x + d y - q  (f1x = 2 b x vanishes at the origin)."""
 import numpy as np
 from scipy.integrate import solve_ivp

@@ -9,7 +9,8 @@ y,w,Pm,k=sp.symbols('y w Pm k',real=True)
 import os
 E,X,M,Dg,Dl_,Q=1.0,0.5,1.0,1.0,1.0,0.1
 if os.environ.get('MODEL')=='ieee14':
-    _t=eval(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','results','ieee14_thevenin.txt')).read().replace('np.float64',''))
+    import json
+    _t=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'thevenin_ieee14.json')))
     X,Q=round(_t['X'],6),_t['Qd']
 c=(y**2+X*Q*(1+k*w))/(E*y);Dlt=sp.acos(c);Pe=(E*y/X)*sp.sin(Dlt)
 F1=w+(Pm-Pe)/Dl_;F2=(Pm-Pe-Dg*w)/M
@@ -63,4 +64,4 @@ if __name__=='__main__':
         kH=kappa_hopf(dP);kh=kappa_hom(dP,kH);
         Th=trace_det(dP,kh)[0] if np.isfinite(kh) else np.nan
         dl=delta(dP,kh) if np.isfinite(kh) else np.nan
-        print(dP,'delta',delta(dP,kH),'kH-k0',kH-k0,'kh-k0',kh-k0,'T_hom/delta',Th/dl,'-(2/7)B',-2/7*cf['B'])
+        print(dP,'delta_Hopf',delta(dP,kH),'kH-k0',kH-k0,'kh-k0',kh-k0,'trJ_hom/delta_hom',Th/dl,'-(2/7)B',-2/7*cf['B'])

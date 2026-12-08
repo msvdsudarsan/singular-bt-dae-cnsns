@@ -1,23 +1,45 @@
-# Code, data and results: singular Bogdanov–Takens bifurcation in planar quasilinear DAEs
+# Code, data and results: nilpotent singular saddle-node in planar quasilinear DAEs
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24785194.svg)](https://doi.org/10.5281/zenodo.24785194)
+This repository holds the Python code, numerical data and logs that regenerate every table and figure of the paper "Nilpotent singular saddle-node in planar quasilinear differential-algebraic equations: Bogdanov–Takens unfolding and voltage-collapse oscillations" by Sri Venkata Durga Sudarsan Madhyannapu, Swetha Lanka, Venkata Subrahmanyam Sajja, Moganti Satya Suresh, Kankipati Subbarao and D. R. Krishna Thippisetti (submitted to Communications in Nonlinear Science and Numerical Simulation).
 
-This repository holds the Python code, numerical data and logs that regenerate every table and figure of the paper "A Bogdanov–Takens-type singular bifurcation in planar quasilinear differential-algebraic equations: unfolding, finite-time homoclinic cycles and a voltage-collapse application" by Sri Venkata Durga Sudarsan Madhyannapu, Swetha Lanka, Venkata Subrahmanyam Sajja, Moganti Satya Suresh, Kankipati Subbarao and D. R. Krishna Thippisetti (submitted to the Electronic Journal of Qualitative Theory of Differential Equations).
-
-- `code/` – scripts (Python 3 with NumPy, SciPy, SymPy, Matplotlib); see `code/README_code.md` for the run order and the failure controls.
-- `results/` – CSV files, tables and logs produced by the scripts.
+- `code/` – scripts (Python 3.13 with the packages pinned in `requirements.txt`).
+- `results/` – CSV and JSON files, table fragments, step logs and the clean-run record (`clean_run.log`, `SHA256SUMS.txt`).
 - `figs/` – the figures of the paper.
 
-Run `bash code/run_all.sh` from the `code/` folder to regenerate everything.
+## Reproduce
 
-If you use this material, please cite the archived release (DOI 10.5281/zenodo.24785194) and the paper.
+```
+pip install -r requirements.txt
+cd code
+bash run_all.sh                 # all steps; about one hour
+bash run_all.sh --with-controls # also checks that each negative control is rejected
+```
 
-Authors:
-- Sri Venkata Durga Sudarsan Madhyannapu (corresponding author), Department of Mathematics, Dr. RVR NRI Institute of Technology (Deemed to be University), Andhra Pradesh, India. ORCID 0009-0001-2126-6428.
-- Swetha Lanka, Department of Mathematics, Sir C. R. Reddy College of Engineering (Autonomous), Eluru, Andhra Pradesh, India. ORCID 0000-0001-5542-9486.
-- Venkata Subrahmanyam Sajja, Department of Mathematics, Koneru Lakshmaiah Education Foundation, Guntur, Andhra Pradesh, India. ORCID 0000-0003-3926-7426.
-- Moganti Satya Suresh, Department of Mathematics, Sri Vasavi Engineering College, Tadepalligudem, Andhra Pradesh, India. ORCID 0009-0004-5942-5748.
-- Kankipati Subbarao, Department of Mathematics, Dr. RVR NRI Institute of Technology (Deemed to be University), Andhra Pradesh, India. ORCID 0009-0000-3953-2950.
-- D. R. Krishna Thippisetti, Department of Mathematics, Sri Vasavi Engineering College (Autonomous), Tadepalligudem, Andhra Pradesh, India. ORCID 0009-0006-8214-9408.
+`run_all.sh` stops at the first failing step and prints `ALL STEPS PASSED` at the end. Each script has a `--control` option that feeds it a deliberately wrong input; the check must then fail.
+
+| Script | What it produces |
+|---|---|
+| `check_formulas.py`, `proof_checks.py` | symbolic and quadrature checks of the coefficients A, B and of the Melnikov ratio −5/7 |
+| `run_smib.py`, `run_mishra.py` (`MODEL=ieee14`), `run_circuit.py`, `run_modelM.py` | the four test models |
+| `run_robust.py` | robustness over parameter cases |
+| `pullback.py` | conditions (C1)–(C3) of the pullback to a physical parameter |
+| `worked_example.py` | the worked example of the paper |
+| `mk_tables.py`, `make_figures.py` | table fragments and figures |
+
+The network data of the IEEE 14-bus case used for the calibrated equivalent are in `code/thevenin_ieee14.json`; `code/thevenin14.py` shows how they were derived.
+
+## Citation
+
+See `CITATION.cff`. A version DOI will be added here after the first archived release.
+
+## Authors
+
+Sri Venkata Durga Sudarsan Madhyannapu (corresponding author; ORCID 0009-0001-2126-6428), Swetha Lanka, Venkata Subrahmanyam Sajja, Moganti Satya Suresh, Kankipati Subbarao, D. R. Krishna Thippisetti.
 
 Licence: MIT.
+
+## Pullback-check interpretation
+
+The code evaluates the trace-based quantity `mu_tilde = tr(J_e) + B*delta`. The manuscript proves `mu_tilde = mu + O(|alpha|^2)`, so it has the same first derivative at the nilpotent point as the intrinsic unfolding coordinate `mu`. It is a first-derivative proxy, not an exact off-critical formula for `mu`. The operating-parameter derivative is estimated with one-sided secants on the chosen side of the critical point; the second-parameter derivative uses symmetric differences. Both step sizes are halved to check convergence.
+
+For the application-model cross-check, the CSV field `nu` stores the independently evaluated coefficient `nu_model = d(f1x)/d(kappa)` at the critical point. Proposition 3 itself defines its nonzero coefficient as `mu_kappa`; the pullback script compares the finite-difference estimate of `d(mu_tilde)/d(kappa)` against `nu_model` as an additional model-level numerical check. These symbols are not interchangeable by definition.

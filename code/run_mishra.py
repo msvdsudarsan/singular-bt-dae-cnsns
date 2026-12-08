@@ -1,5 +1,5 @@
 """Published single-machine model (Mishra, IEEE Trans. Power Syst. 36(4), Case 2; preprint arXiv:2007.10813): checks of the three predictions.
- (i) T_hom/delta -> -(2/7)B  (ii) kappa_hom/kappa_Hopf -> 6/7  (iii) kappa_Hopf/delta -> 2B/nu.  --control: B halved; --control-ratio: ratio target 1/2; both must fail."""
+ (i) trJ_hom/delta_hom -> -(2/7)B  (ii) kappa_hom/kappa_Hopf -> 6/7  (iii) kappa_Hopf/delta -> 2B/nu.  --control: B halved; --control-ratio: ratio target 1/2; both must fail."""
 import sys,csv,warnings,numpy as np,sympy as sp
 warnings.filterwarnings('ignore')
 import mishra as m
@@ -11,15 +11,15 @@ rows=[];print(f"k0={m.k0:.12f} Pnose={m.Pnose:.12f} A={cf['A']:.6f} B={cf['B']:.
 for dP in [-0.008,-0.004,-0.002,-0.001,-0.0005]:
     kH=m.kappa_hopf(dP);kh=m.kappa_hom(dP,kH)
     dl=m.delta(dP,kH);T=m.trace_det(dP,kh)[0];dh=m.delta(dP,kh)
-    r=dict(dP=dP,delta=dl,kH=kH-m.k0,kh=kh-m.k0,ratio=(kh-m.k0)/(kH-m.k0),slope=(kH-m.k0)/dl,Thom=T/dh)
+    r=dict(dP=dP,delta_hopf=dl,delta_hom=dh,kH=kH-m.k0,kh=kh-m.k0,ratio=(kh-m.k0)/(kH-m.k0),slope=(kH-m.k0)/dl,trJ_hom=T,trJ_over_delta_hom=T/dh)
     rows.append(r);print({a:round(b,6) for a,b in r.items()})
 with open(f'../results/mishra_curves{tag}.csv','w',newline='') as f:
-    wr=csv.writer(f);wr.writerow(['dP','delta','kappa_Hopf','kappa_hom','ratio','slope','T_hom_over_delta']);
-    for r in rows:wr.writerow([r['dP'],r['delta'],r['kH'],r['kh'],r['ratio'],r['slope'],r['Thom']])
+    wr=csv.writer(f);wr.writerow(['dP','delta_Hopf','delta_hom','kappa_Hopf','kappa_hom','ratio','slope','trJ_hom','trJ_hom_over_delta_hom']);
+    for r in rows:wr.writerow([repr(float(r[q])) for q in ('dP','delta_hopf','delta_hom','kH','kh','ratio','slope','trJ_hom','trJ_over_delta_hom')])
     wr.writerow(['# A',cf['A'],'B',cf['B'],'nu',nu,'k0',m.k0])
 last=rows[-1];ok=True
-ok&=abs(last['Thom']/(-2*B/7)-1)<0.01
+ok&=abs(last['trJ_over_delta_hom']/(-2*B/7)-1)<0.01
 ok&=abs(last['ratio']/((0.5 if ctrlr else 6/7))-1)<0.005
 ok&=abs(last['slope']/(2*B/nu)-1)<0.005
-ok&=all(abs(rows[i+1]['Thom']/(-2*B/7)-1)<abs(rows[i]['Thom']/(-2*B/7)-1) for i in range(len(rows)-1))
+ok&=all(abs(rows[i+1]['trJ_over_delta_hom']/(-2*B/7)-1)<abs(rows[i]['trJ_over_delta_hom']/(-2*B/7)-1) for i in range(len(rows)-1))
 print('PASS' if ok else 'FAIL');sys.exit(0 if ok else 1)

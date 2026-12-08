@@ -1,0 +1,6 @@
+numpy==2.5.3
+scipy==1.18.1
+sympy==1.14.0
+matplotlib==3.11.2
+# optional, only for thevenin14.py (the result is stored in code/thevenin_ieee14.json):
+# PYPOWER

@@ -1,0 +1,200 @@
+start 2026-12-07T22:17:47Z
+Python 3.13.18
+matplotlib==3.11.2
+numpy==2.5.3
+scipy==1.18.1
+sympy==1.14.0
+=== generator: first-order Hopf slope  2026-12-07T22:17:48Z
+dP= -0.00200 delta=1.0678e-03 kHopf/delta=-0.58722 predicted 2B/nu_k=-0.58571
+dP= -0.00100 delta=5.3805e-04 kHopf/delta=-0.58646 predicted 2B/nu_k=-0.58571
+dP= -0.00050 delta=2.7009e-04 kHopf/delta=-0.58608 predicted 2B/nu_k=-0.58571
+dP= -0.00025 delta=1.3531e-04 kHopf/delta=-0.58590 predicted 2B/nu_k=-0.58571
+PASS
+=== proof checks (Melnikov ratio, coefficient B)  2026-12-07T22:17:50Z
+Melnikov ratio -0.7142857142857143 target -0.7142857142857143 ok
+coefficient B (20 random cases) ok
+PASS
+=== stylised generator  2026-12-07T22:17:54Z
+dP= -0.0080 kHopf=-2.422402e-03 khom=-2.070062e-03 ratio=0.85455 det=6.210
+dP= -0.0040 kHopf=-1.238770e-03 khom=-1.060038e-03 ratio=0.85572 det=2.981
+dP= -0.0020 kHopf=-6.270432e-04 khom=-5.369950e-04 ratio=0.85639 det=1.458
+dP= -0.0010 kHopf=-3.155451e-04 khom=-2.703454e-04 ratio=0.85676 det=0.721
+dP= -0.0005 kHopf=-1.582930e-04 khom=-1.356487e-04 ratio=0.85695 det=0.358
+Pnose=0.396746 Vstar=0.430331
+PASS
+=== Mishra model (k0=-4)  2026-12-07T22:19:18Z
+k0=-4.000000000000 Pnose=0.400000000000 A=35.777088 B=4.000000 nu=-0.447214 f1x=-2.22e-16
+{'dP': -0.008, 'delta_hopf': np.float64(0.00224), 'delta_hom': np.float64(0.002238), 'kH': -0.040528, 'kh': -0.034802, 'ratio': 0.85873, 'slope': np.float64(-18.096148), 'trJ_hom': np.float64(-0.002613), 'trJ_over_delta_hom': np.float64(-1.16722)}
+{'dP': -0.004, 'delta_hopf': np.float64(0.001119), 'delta_hom': np.float64(0.001119), 'kH': -0.020128, 'kh': -0.017269, 'ratio': 0.857934, 'slope': np.float64(-17.989627), 'trJ_hom': np.float64(-0.001292), 'trJ_over_delta_hom': np.float64(-1.154813)}
+{'dP': -0.002, 'delta_hopf': np.float64(0.000559), 'delta_hom': np.float64(0.000559), 'kH': -0.010032, 'kh': -0.008603, 'ratio': 0.857538, 'slope': np.float64(-17.93841), 'trJ_hom': np.float64(-0.000642), 'trJ_over_delta_hom': np.float64(-1.14878)}
+{'dP': -0.001, 'delta_hopf': np.float64(0.00028), 'delta_hom': np.float64(0.00028), 'kH': -0.005008, 'kh': -0.004293, 'ratio': 0.85734, 'slope': np.float64(-17.913309), 'trJ_hom': np.float64(-0.00032), 'trJ_over_delta_hom': np.float64(-1.145805)}
+{'dP': -0.0005, 'delta_hopf': np.float64(0.00014), 'delta_hom': np.float64(0.00014), 'kH': -0.002502, 'kh': -0.002145, 'ratio': 0.857241, 'slope': np.float64(-17.900884), 'trJ_hom': np.float64(-0.00016), 'trJ_over_delta_hom': np.float64(-1.144328)}
+PASS
+=== network-calibrated equivalent  2026-12-07T22:20:34Z
+k0=-9.484015700406 Pnose=0.474200785020 A=182.117331 B=-22.756818 nu=-0.484630 f1x=0.00e+00
+{'dP': -0.008, 'delta_hopf': np.float64(0.000862), 'delta_hom': np.float64(0.000863), 'kH': 0.081209, 'kh': 0.069916, 'ratio': 0.860932, 'slope': np.float64(94.229018), 'trJ_hom': np.float64(0.005567), 'trJ_over_delta_hom': np.float64(6.451264)}
+{'dP': -0.004, 'delta_hopf': np.float64(0.000433), 'delta_hom': np.float64(0.000433), 'kH': 0.040737, 'kh': 0.034995, 'ratio': 0.859055, 'slope': np.float64(94.082376), 'trJ_hom': np.float64(0.002806), 'trJ_over_delta_hom': np.float64(6.476743)}
+{'dP': -0.002, 'delta_hopf': np.float64(0.000217), 'delta_hom': np.float64(0.000217), 'kH': 0.020401, 'kh': 0.017506, 'ratio': 0.858103, 'slope': np.float64(94.000989), 'trJ_hom': np.float64(0.001409), 'trJ_over_delta_hom': np.float64(6.489376)}
+{'dP': -0.001, 'delta_hopf': np.float64(0.000109), 'delta_hom': np.float64(0.000109), 'kH': 0.010208, 'kh': 0.008755, 'ratio': 0.857624, 'slope': np.float64(93.958259), 'trJ_hom': np.float64(0.000706), 'trJ_over_delta_hom': np.float64(6.49567)}
+{'dP': -0.0005, 'delta_hopf': np.float64(5.4e-05), 'delta_hom': np.float64(5.4e-05), 'kH': 0.005106, 'kh': 0.004378, 'ratio': 0.857384, 'slope': np.float64(93.936383), 'trJ_hom': np.float64(0.000353), 'trJ_over_delta_hom': np.float64(6.498811)}
+PASS
+=== polynomial model (Hopf, loop, periods)  2026-12-07T22:21:52Z
+p= 0.2000 qHopf=9.500000e-02 qhom=7.985151e-02 Hopf ratio=1.0139 hom ratio=0.7300
+p= 0.1000 qHopf=4.875000e-02 qhom=4.079617e-02 Hopf ratio=1.0066 hom ratio=0.7218
+p= 0.0500 qHopf=2.468750e-02 qhom=2.061570e-02 Hopf ratio=1.0032 hom ratio=0.7180
+p= 0.0250 qHopf=1.242188e-02 qhom=1.036226e-02 Hopf ratio=1.0016 hom ratio=0.7161
+p= 0.0125 qHopf=6.230469e-03 qhom=5.194731e-03 Hopf ratio=1.0008 hom ratio=0.7152
+q=0.0225 q-q_hom=1.88e-03 T_tau=46.308 T_DAE=1.0227 xmax=0.04103
+q=0.0215 q-q_hom=8.84e-04 T_tau=52.198 T_DAE=1.0311 xmax=0.04508
+q=0.0212 q-q_hom=5.84e-04 T_tau=55.386 T_DAE=1.0338 xmax=0.04635
+q=0.0210 q-q_hom=3.84e-04 T_tau=58.579 T_DAE=1.0356 xmax=0.04727
+q=0.0208 q-q_hom=1.84e-04 T_tau=64.106 T_DAE=1.0375 xmax=0.04832
+q=0.0207 q-q_hom=8.43e-05 T_tau=69.893 T_DAE=1.0385 xmax=0.04897
+q=0.0207 q-q_hom=3.43e-05 T_tau=76.444 T_DAE=1.0390 xmax=0.04941
+sensitivity eps=1e-06 rtol=1e-12 q_hom=2.0615704177e-02
+sensitivity eps=1e-08 rtol=1e-12 q_hom=2.0615704177e-02
+sensitivity eps=1e-07 rtol=1e-10 q_hom=2.0615704177e-02
+max relative change of q_hom: 6.46e-12
+PASS
+=== tunnel-diode circuit  2026-12-07T22:29:25Z
+a0=0.000000000000 b0=0.000000000000 A=1.000000 B=2.000000 nu=-1.000000
+{'da': -0.02, 'delta_hopf': 0.010323, 'delta_hom': 0.010258, 'bH': -0.041804, 'bh': -0.035603, 'ratio': 0.851661, 'slope': -4.049551, 'trJ_hom': -0.005935, 'trJ_over_delta_hom': -0.578556}
+{'da': -0.01, 'delta_hopf': 0.005078, 'delta_hom': 0.005063, 'bH': -0.020435, 'bh': -0.017463, 'ratio': 0.854553, 'slope': -4.024373, 'trJ_hom': -0.002911, 'trJ_over_delta_hom': -0.574936}
+{'da': -0.005, 'delta_hopf': 0.002519, 'delta_hom': 0.002515, 'bH': -0.010107, 'bh': -0.00865, 'ratio': 0.855882, 'slope': -4.012092, 'trJ_hom': -0.001442, 'trJ_over_delta_hom': -0.573168}
+{'da': -0.0025, 'delta_hopf': 0.001255, 'delta_hom': 0.001254, 'bH': -0.005026, 'bh': -0.004305, 'ratio': 0.856521, 'slope': -4.006023, 'trJ_hom': -0.000718, 'trJ_over_delta_hom': -0.572295}
+{'da': -0.00125, 'delta_hopf': 0.000626, 'delta_hom': 0.000626, 'bH': -0.002507, 'bh': -0.002148, 'ratio': 0.856834, 'slope': -4.003006, 'trJ_hom': -0.000358, 'trJ_over_delta_hom': -0.571861}
+PASS
+=== robustness cases  2026-12-07T22:30:41Z
+base A=1.0000 B=2.0000 nu=-1.0000 delta_hopf [np.float64(0.005078), np.float64(0.002519), np.float64(0.001255)] orders(slope,ratio,trace) [1.0, 1.021, 1.002]
+capacitance c2=0.7 A=1.0000 B=2.0000 nu=-1.0000 delta_hopf [np.float64(0.005077), np.float64(0.002519), np.float64(0.001255)] orders(slope,ratio,trace) [1.0, 1.018, 1.02]
+quartic q4=1 A=1.0000 B=2.0000 nu=-1.0000 delta_hopf [np.float64(0.005078), np.float64(0.002519), np.float64(0.001255)] orders(slope,ratio,trace) [0.981, 1.023, 0.993]
+coupling s=0.5 A=1.0000 B=2.0000 nu=-1.0000 delta_hopf [np.float64(0.005078), np.float64(0.002519), np.float64(0.001255)] orders(slope,ratio,trace) [0.995, 1.026, 0.986]
+inductor ell=0.8 A=1.0000 B=2.0000 nu=-1.0000 delta_hopf [np.float64(0.005078), np.float64(0.002519), np.float64(0.001255)] orders(slope,ratio,trace) [0.994, 1.017, 0.993]
+series resistance R=2 A=1.0000 B=3.0000 nu=-1.0000 delta_hopf [np.float64(0.00528), np.float64(0.002566), np.float64(0.001266)] orders(slope,ratio,trace) [1.0, 1.054, 1.006]
+all four A=1.0000 B=2.0000 nu=-1.0000 delta_hopf [np.float64(0.005077), np.float64(0.002519), np.float64(0.001255)] orders(slope,ratio,trace) [1.101, 1.023, 1.019]
+PASS
+=== pullback conditions C1-C3  2026-12-07T22:36:15Z
+{'model': 'generator', 'A': 656.98775087, 'B': 35.63016339, 'nu': -121.66439831, 'delta_P': -0.54102838, 'delta_kappa': 2e-08, 'mu_P': 19.32068886, 'mu_kappa': -121.69504641, 'C1_rel': 3e-08, 'C2_rel': 0.00227003, 'C3_rel': 0.00025191, 'tr_over_delta_at_k0': -71.39508346, 'minus2B': -71.26032679, 'ok': True}
+{'model': 'mishra', 'A': 35.77708764, 'B': 4.0, 'nu': -0.4472136, 'delta_P': -0.2794823, 'delta_kappa': -2.79e-06, 'mu_P': 1.12086715, 'mu_kappa': -0.4473366, 'C1_rel': 1e-05, 'C2_rel': 0.00262804, 'C3_rel': 0.00027505, 'tr_over_delta_at_k0': -8.01754265, 'minus2B': -8.0, 'ok': True}
+{'model': 'ieee14', 'A': 182.11733071, 'B': -22.75681803, 'nu': -0.48463015, 'delta_P': -0.10878304, 'delta_kappa': -1.29e-06, 'mu_P': -2.47759764, 'mu_kappa': -0.48470303, 'C1_rel': 1.185e-05, 'C2_rel': 0.00082476, 'C3_rel': 0.00015038, 'tr_over_delta_at_k0': 45.54492128, 'minus2B': 45.51363605, 'ok': True}
+{'model': 'circuit', 'A': 1.0, 'B': 2.0, 'nu': -1.0, 'delta_P': -0.49962509, 'delta_kappa': -0.00024981, 'mu_P': 1.00104808, 'mu_kappa': -0.99949978, 'C1_rel': 0.0005, 'C2_rel': 0.00179925, 'C3_rel': 0.00050022, 'tr_over_delta_at_k0': -4.0011997, 'minus2B': -4.0, 'ok': True}
+PASS
+=== worked example  2026-12-07T22:36:20Z
+err_kH -0.0003677243461929214
+err_kh -8.673349348109483e-05
+ratio 0.8573837950439137
+H4_det 0.05272826975388435
+trJ_hom 0.0003532937567566905
+trJ_hom_pred 0.00035346431513055593
+gap_residual -6.938893903907228e-17
+err_window -0.0020536694624639917
+{
+"model": "network-parameter-calibrated single-machine equivalent",
+"X": 0.212887,
+"Ql": 0.05,
+"E": 1.0,
+"M": 1.0,
+"Dg": 1.0,
+"Dl": 1.0,
+"y_star": 0.10317145923170808,
+"P_nose": 0.47420078502028035,
+"k0": -9.484015700405605,
+"A": 182.11733071362255,
+"B": -22.75681802744539,
+"nu": -0.4846301522953871,
+"g_x": -19.811555942810635,
+"g_y": -9.692603045907742,
+"f1y": 2.0,
+"f2x": -4.596239973259411,
+"f2y": -1.1,
+"f1xx": -89.09905912907418,
+"f1x_residual": 0.0,
+"dP": -0.0005,
+"delta0": 5.439101100846583e-05,
+"kH_pred": 0.005108086378802137,
+"kh_pred": 0.004378359753258974,
+"kH": 0.005106208011078195,
+"kh": 0.004377980002821857,
+"err_kH": -0.0003677243461929214,
+"err_kh": -8.673349348109483e-05,
+"ratio": 0.8573837950439137,
+"window": 0.0007282280082563375,
+"window_pred": 0.0007297266255431624,
+"err_window": -0.0020536694624639917,
+"trace_at_hopf": 8.630249292984615e-17,
+"det_at_hopf": 0.019843399132105876,
+"delta_hopf": 5.4358150115896287e-05,
+"delta_hom": 5.436283321617885e-05,
+"trJ_hom": 0.0003532937567566905,
+"trJ_hom_pred": 0.00035346431513055593,
+"H4_det": 0.05272826975388435,
+"gap_residual": -6.938893903907228e-17,
+"periods": [
+{
+"frac": 0.5,
+"kappa": 0.004742094006950026,
+"T_tau": 54.28619793011012,
+"T_DAE": 0.09355312559141993,
+"conv_tau": 0.0007873635718290695,
+"conv_DAE": 7.738804447066094e-05
+},
+{
+"frac": 0.25,
+"kappa": 0.004560037004885942,
+"T_tau": 60.14295676118991,
+"T_DAE": 0.09280235575045648,
+"conv_tau": 0.0006343990718187253,
+"conv_DAE": 3.849286942014807e-05
+},
+{
+"frac": 0.1,
+"kappa": 0.004450802803647846,
+"T_tau": 68.15941100848295,
+"T_DAE": 0.09229424849803447,
+"conv_tau": 0.000432026429639798,
+"conv_DAE": 1.2771203042438728e-05
+},
+{
+"frac": 0.05,
+"kappa": 0.004414391403233964,
+"T_tau": 74.19830125193857,
+"T_DAE": 0.09211741137284957,
+"conv_tau": 0.00032610526344567514,
+"conv_DAE": 5.3900196270717515e-06
+},
+{
+"frac": 0.02,
+"kappa": 0.004392544562987766,
+"T_tau": 82.03896699462621,
+"T_DAE": 0.09201089698753062,
+"conv_tau": 0.00024124162518635028,
+"conv_DAE": 1.7959089120278549e-06
+},
+{
+"frac": 0.01,
+"kappa": 0.004385262282903923,
+"T_tau": 87.84275655622014,
+"T_DAE": 0.0919757451367249,
+"conv_tau": 0.0001952631708819208,
+"conv_DAE": 7.847335892208207e-07
+}
+]
+}
+{'seed=1e-07,rtol=1e-12': 0.00437798000278633, 'seed=1e-08,rtol=1e-12': 0.0043779800045449235, 'seed=1e-06,rtol=1e-12': 0.004377984359914322, 'seed=1e-07,rtol=1e-10': 0.004377980000928261}
+PASS
+=== tables  2026-12-07T22:36:41Z
+tables and numbers written: 76 macros
+=== figures  2026-12-07T22:36:41Z
+ok
+control rejected as required: check_formulas.py --control
+control rejected as required: proof_checks.py --control
+control rejected as required: run_mishra.py --control
+control rejected as required: run_smib.py --control
+control rejected as required: run_modelM.py --control
+control rejected as required: run_circuit.py --control
+control rejected as required: run_robust.py --control
+control rejected as required: pullback.py --control
+control rejected as required: worked_example.py --control
+ALL STEPS PASSED
+exit=0
+seconds=1899

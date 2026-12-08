@@ -1,14 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this code and data, please cite it as below."
-title: "Code, data and results for: A Bogdanov-Takens-type singular bifurcation in planar quasilinear differential-algebraic equations"
+title: "Code, data and results for: Nilpotent singular saddle-node in planar quasilinear differential-algebraic equations"
 authors:
   - family-names: Madhyannapu
     given-names: Sri Venkata Durga Sudarsan
     orcid: "https://orcid.org/0009-0001-2126-6428"
-    affiliation: "Dr. RVR NRI Institute of Technology (Deemed to be University), India"
-  - family-names: Subbarao
-    given-names: Kankipati
-    orcid: "https://orcid.org/0009-0000-3953-2950"
     affiliation: "Dr. RVR NRI Institute of Technology (Deemed to be University), India"
   - family-names: Lanka
     given-names: Swetha
@@ -22,11 +18,14 @@ authors:
     given-names: Moganti Satya
     orcid: "https://orcid.org/0009-0004-5942-5748"
     affiliation: "Sri Vasavi Engineering College, Tadepalligudem, India"
+  - family-names: Subbarao
+    given-names: Kankipati
+    orcid: "https://orcid.org/0009-0000-3953-2950"
+    affiliation: "Dr. RVR NRI Institute of Technology (Deemed to be University), India"
   - family-names: Thippisetti
     given-names: D. R. Krishna
     orcid: "https://orcid.org/0009-0006-8214-9408"
     affiliation: "Sri Vasavi Engineering College (Autonomous), Tadepalligudem, India"
 license: MIT
 type: software
-doi: 10.5281/zenodo.24785194
-repository-code: "https://github.com/msvdsudarsan/singular-bt-dae-ejqtde"
+repository-code: "https://github.com/msvdsudarsan/singular-bt-dae-cnsns"
