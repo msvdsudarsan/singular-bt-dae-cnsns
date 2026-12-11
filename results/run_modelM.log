@@ -1,8 +1,8 @@
-p= 0.2000 qHopf=9.500000e-02 qhom=7.985151e-02 Hopf ratio=1.0139 hom ratio=0.7300
-p= 0.1000 qHopf=4.875000e-02 qhom=4.079617e-02 Hopf ratio=1.0066 hom ratio=0.7218
-p= 0.0500 qHopf=2.468750e-02 qhom=2.061570e-02 Hopf ratio=1.0032 hom ratio=0.7180
-p= 0.0250 qHopf=1.242188e-02 qhom=1.036226e-02 Hopf ratio=1.0016 hom ratio=0.7161
-p= 0.0125 qHopf=6.230469e-03 qhom=5.194731e-03 Hopf ratio=1.0008 hom ratio=0.7152
+p= 0.2000 qtz=9.500000e-02 qhom=7.985151e-02 tz ratio=1.0139 hom ratio=0.7300
+p= 0.1000 qtz=4.875000e-02 qhom=4.079617e-02 tz ratio=1.0066 hom ratio=0.7218
+p= 0.0500 qtz=2.468750e-02 qhom=2.061570e-02 tz ratio=1.0032 hom ratio=0.7180
+p= 0.0250 qtz=1.242188e-02 qhom=1.036226e-02 tz ratio=1.0016 hom ratio=0.7161
+p= 0.0125 qtz=6.230469e-03 qhom=5.194731e-03 tz ratio=1.0008 hom ratio=0.7152
 q=0.0225 q-q_hom=1.88e-03 T_tau=46.308 T_DAE=1.0227 xmax=0.04103
 q=0.0215 q-q_hom=8.84e-04 T_tau=52.198 T_DAE=1.0311 xmax=0.04508
 q=0.0212 q-q_hom=5.84e-04 T_tau=55.386 T_DAE=1.0338 xmax=0.04635

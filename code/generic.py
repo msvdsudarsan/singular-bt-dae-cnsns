@@ -5,10 +5,10 @@ Parameter a moves the regular equilibrium away from the singular curve (delta ~ 
 (nu = d f1x / d b).  Desingularised field:  x' = f1,  y' = g f2.
 Three predictions are tested:
  (i)   trJ_hom / delta_hom -> -(2/7) B   (trJ_hom = trace of the desingularised Jacobian at e at the homoclinic parameter)
- (ii)  (b_hom-b0)/(b_Hopf-b0) -> 6/7      (physical-parameter ratio; needs the pullback conditions of the paper)
- (iii) (b_Hopf-b0)/delta_Hopf -> 2 B / nu
+ (ii)  (b_hom-b0)/(b_tz-b0) -> 6/7      (physical-parameter ratio; needs the pullback conditions of the paper)
+ (iii) (b_tz-b0)/delta_tz -> 2 B / nu
 delta = half the distance between the singular curve and the regular equilibrium, measured in x; it is evaluated at the
-Hopf parameter (delta_hopf) and at the homoclinic parameter (delta_hom), and each diagnostic uses its own value."""
+tz parameter (delta_tz) and at the homoclinic parameter (delta_hom), and each diagnostic uses its own value."""
 import numpy as np, sympy as sp, warnings
 from scipy.optimize import fsolve, brentq
 from scipy.integrate import solve_ivp
@@ -59,8 +59,8 @@ class Gen:
         e = self.regeq(a, b)
         return float(np.trace(np.array(self.Jl(e[0], e[1], a, b), float)))
 
-    # --- Hopf and loop ------------------------------------------------------------------------------------
-    def b_hopf(self, a):
+    # --- tz and loop ------------------------------------------------------------------------------------
+    def b_tz(self, a):
         pred = 2 * self.cf['B'] / self.cf['nu'] * self.delta(a, self.b0)
         lo, hi = self.b0 + 0.3 * pred, self.b0 + 1.7 * pred
         return brentq(lambda bb: self.trace(a, bb), lo, hi, xtol=1e-15)
@@ -95,13 +95,13 @@ class Gen:
         return np.nan
 
     def row(self, da):
-        """one parameter value a = a0 + da: both distances, Hopf and loop values and the three diagnostics."""
+        """one parameter value a = a0 + da: both distances, tz and loop values and the three diagnostics."""
         a = self.a0 + da
-        bH = self.b_hopf(a)
+        bH = self.b_tz(a)
         bh = self.b_hom(a, bH)
         dH = self.delta(a, bH)
         trJ = self.trace(a, bh)
         dh = self.delta(a, bh)
-        return dict(da=da, delta_hopf=dH, delta_hom=dh, bH=bH - self.b0, bh=bh - self.b0,
+        return dict(da=da, delta_tz=dH, delta_hom=dh, bH=bH - self.b0, bh=bh - self.b0,
                     ratio=(bh - self.b0) / (bH - self.b0), slope=(bH - self.b0) / dH,
                     trJ_hom=trJ, trJ_over_delta_hom=trJ / dh)

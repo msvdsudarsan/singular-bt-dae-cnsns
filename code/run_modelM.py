@@ -7,13 +7,13 @@ control='--control' in sys.argv
 target_hom=0.5 if control else 5/7
 rows=[]
 for p in [0.2,0.1,0.05,0.025,0.0125]:
-    m=ModelM(0.5,1.0,p);qH=m.hopf_q();qh=m.hom_q()
+    m=ModelM(0.5,1.0,p);qH=m.tz_q();qh=m.hom_q()
     rows.append((p,qH,qh,m.ratio(qH),m.ratio(qh)))
-    print(f"p={p:7.4f} qHopf={qH:.6e} qhom={qh:.6e} Hopf ratio={m.ratio(qH):.4f} hom ratio={m.ratio(qh):.4f}",flush=True)
+    print(f"p={p:7.4f} qtz={qH:.6e} qhom={qh:.6e} tz ratio={m.ratio(qH):.4f} hom ratio={m.ratio(qh):.4f}",flush=True)
 ok=abs(rows[-1][3]-1)<0.02 and abs(rows[-1][4]-target_hom)<0.02
 if not control:
     with open('../results/modelM_scaling.csv','w',newline='') as f:
-        w=csv.writer(f);w.writerow(['p','q_Hopf','q_hom','mu/(B*delta)_at_Hopf','mu/(B*delta)_at_hom']);w.writerows(rows)
+        w=csv.writer(f);w.writerow(['p','q_tz','q_hom','mu/(B*delta)_at_tz','mu/(B*delta)_at_hom']);w.writerows(rows)
     m=ModelM(0.5,1.0,0.05);qh=rows[2][2]
     prow=[]
     for q in [0.0225,0.0215,0.0212,0.0210,0.02080,0.02070,0.02065]:

@@ -1,5 +1,5 @@
 """Tunnel-diode circuit with a charge-controlled capacitor (circuit.py): checks of the three predictions.
- (i) trJ_hom/delta_hom -> -(2/7)B  (ii) b_hom/b_Hopf -> 6/7  (iii) b_Hopf/delta -> 2B/nu.
+ (i) trJ_hom/delta_hom -> -(2/7)B  (ii) b_hom/b_tz -> 6/7  (iii) b_tz/delta -> 2B/nu.
 --control halves B; --control-ratio uses 1/2 as target ratio; both must fail (exit status 1)."""
 import sys, csv
 import circuit
@@ -12,8 +12,8 @@ for da in [-0.02, -0.01, -0.005, -0.0025, -0.00125]:
     r = G.row(da); rows.append(r); print({k: round(float(v), 6) for k, v in r.items()}, flush=True)
 if not ctrl and not ctrlr:
     with open('../results/circuit_curves.csv', 'w', newline='') as f:
-        w = csv.writer(f); w.writerow(['da', 'delta_Hopf', 'delta_hom', 'b_Hopf', 'b_hom', 'ratio', 'slope', 'trJ_hom', 'trJ_hom_over_delta_hom'])
-        for r in rows: w.writerow([repr(float(v)) for v in (r['da'], r['delta_hopf'], r['delta_hom'], r['bH'], r['bh'], r['ratio'], r['slope'], r['trJ_hom'], r['trJ_over_delta_hom'])])
+        w = csv.writer(f); w.writerow(['da', 'delta_tz', 'delta_hom', 'b_tz', 'b_hom', 'ratio', 'slope', 'trJ_hom', 'trJ_hom_over_delta_hom'])
+        for r in rows: w.writerow([repr(float(v)) for v in (r['da'], r['delta_tz'], r['delta_hom'], r['bH'], r['bh'], r['ratio'], r['slope'], r['trJ_hom'], r['trJ_over_delta_hom'])])
         w.writerow(['# A', cf['A'], 'B', cf['B'], 'nu', nu, 'a0', G.a0, 'b0', G.b0])
 last = rows[-1]; ok = True
 ok &= abs(last['trJ_over_delta_hom'] / (-2 * B / 7) - 1) < 0.01
