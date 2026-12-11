@@ -33,19 +33,25 @@ def one_model(name):
     Bu = B * (0.5 if ctrl else 1.0)
     mu = lambda P, kk: tr(P, kk) + Bu * delta(P, kk)
     res = []
-    for s in (1.0, 0.5):                      # one-sided P secants and symmetric kappa differences; halve steps to check convergence
+    for s in (1.0, 0.5, 0.25):                      # one-sided P secants and symmetric kappa differences; halve steps to check convergence
         P1, P2 = -s * hP, -2 * s * hP; hh = s * hk
         dP = (delta(P2, k0) - delta(P1, k0)) / (P2 - P1)
         dk = (delta(P1, k0 + hh) - delta(P1, k0 - hh)) / (2 * hh)
         mP = (mu(P2, k0) - mu(P1, k0)) / (P2 - P1)
         mk = (mu(P1, k0 + hh) - mu(P1, k0 - hh)) / (2 * hh)
         res.append((s, dP, dk, mP, mk))
-    s, dP, dk, mP, mk = res[-1]
+    # Richardson extrapolation: one-sided P secants are O(h), symmetric kappa differences are O(h^2)
+    (s1, dP1, dk1, mP1, mk1), (s2, dP2, dk2, mP2, mk2), (s3, dP3, dk3, mP3, mk3) = res
+    rich1 = lambda a, b: 2 * b - a
+    rich2 = lambda a, b: (4 * b - a) / 3
+    dP = rich1(dP2, dP3); mP = rich1(mP2, mP3); dk = rich2(dk2, dk3); mk = rich2(mk2, mk3)
+    dP_prev = rich1(dP1, dP2); mP_prev = rich1(mP1, mP2); dk_prev = rich2(dk1, dk2); mk_prev = rich2(mk1, mk2)
     c1 = float(abs(dk / dP)); c2 = abs(mP / (-Bu * dP) - 1); c3 = abs(mk / nu - 1)
-    c1_prev = abs(res[0][2] / res[0][1]); c2_prev = abs(res[0][3] / (-Bu * res[0][1]) - 1)
+    c1_prev = abs(dk_prev / dP_prev); c2_prev = abs(mP_prev / (-Bu * dP_prev) - 1); c3_prev = abs(mk_prev / nu - 1)
+    conv_c2 = c2 <= c2_prev * 1.01 + 1e-6   # extrapolated value must not drift away from the previous extrapolation
     ratio_tr = tr(-5e-4, k0) / delta(-5e-4, k0)
-    ok = c1 < 5e-3 and c2 < 1e-2 and c3 < 5e-3 and c1 <= c1_prev * 0.75 + 1e-9 and abs(ratio_tr / (-2 * Bu) - 1) < 1e-2
-    return dict(model=name, A=float(A_), B=float(B), nu=float(nu), delta_P=float(dP), delta_kappa=float(dk), mu_P=float(mP), mu_kappa=float(mk), C1_rel=float(c1), C2_rel=float(c2), C3_rel=float(c3),
+    ok = c1 < 5e-3 and c2 < 1e-2 and c3 < 5e-4 and conv_c2 and abs(ratio_tr / (-2 * Bu) - 1) < 1e-2
+    return dict(model=name, A=float(A_), B=float(B), nu=float(nu), delta_P=float(dP), delta_kappa=float(dk), mu_P=float(mP), mu_kappa=float(mk), C1_rel=float(c1), C2_rel=float(c2), C3_rel=float(c3), C2_prev=float(c2_prev), C3_prev=float(c3_prev),
                 tr_over_delta_at_k0=float(ratio_tr), minus2B=float(-2 * Bu), ok=bool(ok))
 
 if __name__ == '__main__':

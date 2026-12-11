@@ -29,7 +29,7 @@ class ModelM:
     def mu(self,q):return self.coords(q)[1]
     def delta(self,q):return self.coords(q)[0]
     def trace(self,q):return np.trace(self.jac(self.regeq(q),q))
-    def hopf_q(self):
+    def tz_q(self):
         p=self.p;return brentq(self.trace,0.02*p,0.98*p,xtol=1e-15)
     def _hit(self,q,which):
         p,b=self.p,self.b

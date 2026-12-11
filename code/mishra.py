@@ -32,7 +32,7 @@ def saddle(dP,kk):
     P=Pnose+dP
     return fsolve(lambda z:[float(gl(z[0],z[1],P,kk)),float(f1l(z[0],z[1],P,kk))],[ystar,0.0],xtol=1e-12)
 def delta(dP,kk):return 0.5*(saddle(dP,kk)[0]-regeq(dP))
-def kappa_hopf(dP,span=0.6):
+def kappa_tz(dP,span=0.6):
     return brentq(lambda kk:trace_det(dP,kk)[0],k0-span,k0+span,xtol=1e-14)
 def rhs_fun(dP,kk,sg=1):
     P=Pnose+dP
@@ -61,7 +61,7 @@ def coeffs():
 if __name__=='__main__':
     print('ystar',ystar,'Pnose',Pnose,'k0',k0);cf=coeffs();print(cf)
     for dP in [-0.004,-0.002]:
-        kH=kappa_hopf(dP);kh=kappa_hom(dP,kH);
+        kH=kappa_tz(dP);kh=kappa_hom(dP,kH);
         Th=trace_det(dP,kh)[0] if np.isfinite(kh) else np.nan
         dl=delta(dP,kh) if np.isfinite(kh) else np.nan
-        print(dP,'delta_Hopf',delta(dP,kH),'kH-k0',kH-k0,'kh-k0',kh-k0,'trJ_hom/delta_hom',Th/dl,'-(2/7)B',-2/7*cf['B'])
+        print(dP,'delta_tz',delta(dP,kH),'kH-k0',kH-k0,'kh-k0',kh-k0,'trJ_hom/delta_hom',Th/dl,'-(2/7)B',-2/7*cf['B'])

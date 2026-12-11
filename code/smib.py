@@ -22,7 +22,7 @@ Pnose=Phi(Vstar)
 def regeq(dP):return brentq(lambda v:Phi(v)-(Pnose+dP),Vstar-0.08,Vstar+0.08)
 def trace_det(dP,kk):
     J=np.array(Jl(regeq(dP),0.0,Pnose+dP,kk),float);return np.trace(J),np.linalg.det(J)
-def k_hopf(dP):return brentq(lambda kk:trace_det(dP,kk)[0],-0.05,0.0,xtol=1e-14)
+def k_tz(dP):return brentq(lambda kk:trace_det(dP,kk)[0],-0.05,0.0,xtol=1e-14)
 def saddle(dP,kk):
     P=Pnose+dP
     return fsolve(lambda z:[float(gl(z[0],z[1],P,kk)),float(f1l(z[0],z[1],P,kk))],[Vstar,0.0],xtol=1e-14)

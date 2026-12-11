@@ -1,7 +1,7 @@
 {
-  "title": "Code, data and results for: Nilpotent singular saddle-node in planar quasilinear differential-algebraic equations: Bogdanov–Takens unfolding and voltage-collapse oscillations",
+  "title": "Code, data and results for: Nilpotent singular saddle-node in planar quasilinear differential-algebraic equations",
   "upload_type": "software",
-  "description": "Python code, numerical data and logs that regenerate every table and figure of the paper on the nilpotent singular saddle-node in planar quasilinear differential-algebraic equations (Bogdanov-Takens unfolding and voltage-collapse oscillations).",
+  "description": "Python code, numerical data and logs that regenerate every table and figure of the paper on the nilpotent singular saddle-node in planar quasilinear differential-algebraic equations (Bogdanov-Takens-type reduction and voltage-collapse oscillations).",
   "creators": [
     {
       "name": "Madhyannapu, Sri Venkata Durga Sudarsan",

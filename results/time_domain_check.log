@@ -1,0 +1,4 @@
+f=0.5: sgn g=+1  T_t=0.09356022  T_DAE=0.09355313  rel.diff=+7.59e-05  closure=3.8e-07  min|g| on cycle=6.631e-04
+f=0.1: sgn g=+1  T_t=0.09229646  T_DAE=0.09229425  rel.diff=+2.40e-05  closure=2.7e-08  min|g| on cycle=2.232e-04
+f=0.01: sgn g=+1  T_t=0.09197587  T_DAE=0.09197575  rel.diff=+1.39e-06  closure=8.5e-10  min|g| on cycle=5.381e-05
+PASS

@@ -1,5 +1,5 @@
 """Worked example: network-parameter-calibrated single-machine equivalent (X, Q_l from the IEEE 14-bus Thevenin data, other parameters of the Mishra model).
-Chain: parameters -> nilpotent point -> A, B, nu -> (H1)-(H4) -> predicted Hopf and homoclinic thresholds -> direct shooting -> errors -> periods.
+Chain: parameters -> nilpotent point -> A, B, nu -> (H1)-(H4) -> predicted tz and homoclinic thresholds -> direct shooting -> errors -> periods.
 Run with MODEL=ieee14 (run_all.sh sets it). Writes ../results/worked_example.json; exit 1 if a check fails; --control halves B (must fail)."""
 import os, sys, json, warnings, numpy as np, sympy as sp
 os.environ['MODEL'] = 'ieee14'
@@ -14,15 +14,15 @@ nu = float(sp.diff(m.f1x_expr, m.k).subs({m.y: m.ystar, m.w: 0, m.Pm: m.Pnose, m
 dP = -5e-4
 d0 = m.delta(dP, m.k0)                              # delta along kappa = 0 (equal to delta_P * dP to first order)
 kH_pred = 2 * B / nu * d0; kh_pred = (12 / 7) * B / nu * d0
-kH = m.kappa_hopf(dP) - m.k0; kh = m.kappa_hom(dP, kH + m.k0) - m.k0
+kH = m.kappa_tz(dP) - m.k0; kh = m.kappa_hom(dP, kH + m.k0) - m.k0
 J0 = np.array([[sp.N(sp.diff(e, v).subs({m.y: m.ystar, m.w: 0, m.Pm: m.Pnose, m.k: m.k0})) for v in (m.y, m.w)] for e in (m.f1, m.g * m.f2)], float)
 out = dict(model='network-parameter-calibrated single-machine equivalent', X=m.X, Ql=m.Q, E=m.E, M=m.M, Dg=m.Dg, Dl=m.Dl_,
            y_star=m.ystar, P_nose=m.Pnose, k0=m.k0, A=A, B=cf['B'], nu=nu, g_x=cf['gx'], g_y=cf['gy'], f1y=cf['f1y'], f2x=cf['f2x'], f2y=cf['f2y'],
            f1xx=cf['f1xx'], f1x_residual=cf['f1x'], dP=dP, delta0=d0, kH_pred=kH_pred, kh_pred=kh_pred, kH=kH, kh=kh,
            err_kH=kH / kH_pred - 1, err_kh=kh / kh_pred - 1, ratio=kh / kH, window=kH - kh, window_pred=kH_pred - kh_pred)
 out['err_window'] = out['window'] / out['window_pred'] - 1
-out['trace_at_hopf'] = float(m.trace_det(dP, kH + m.k0)[0]); out['det_at_hopf'] = float(m.trace_det(dP, kH + m.k0)[1])
-out['delta_hopf'] = float(m.delta(dP, kH + m.k0)); out['delta_hom'] = float(m.delta(dP, kh + m.k0))
+out['trace_at_tz'] = float(m.trace_det(dP, kH + m.k0)[0]); out['det_at_tz'] = float(m.trace_det(dP, kH + m.k0)[1])
+out['delta_tz'] = float(m.delta(dP, kH + m.k0)); out['delta_hom'] = float(m.delta(dP, kh + m.k0))
 out['trJ_hom'] = float(m.trace_det(dP, kh + m.k0)[0]); out['trJ_hom_pred'] = float(-2 / 7 * B * out['delta_hom'])
 # H1-H4: H4 is the Jacobian determinant of (P,kappa) -> (delta,mu); pullback.py gives the entries, here from first-order differences
 mu = lambda P, kk: m.trace_det(P, kk)[0] + B * m.delta(P, kk)

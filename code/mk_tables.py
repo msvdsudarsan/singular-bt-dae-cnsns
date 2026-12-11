@@ -14,14 +14,14 @@ sc = rd('modelM_scaling.csv')[1:]
 w('tab_M.tex', [f"{float(r[0]):.4f} & {float(r[1]):.5f} & {float(r[2]):.5f} & {float(r[3]):.4f} & {float(r[4]):.4f}\\\\" for r in sc])
 # Generator
 sm = rd('smib_curves.csv')[1:]
-w('tab_S.tex', [f"{float(r[0]):.4f} & {float(r[1])*1e3:.4f} & {float(r[2])*1e3:.4f} & {float(r[3]):.5f}\\\\" for r in sm])
+w('tab_S.tex', [f"{float(r[0]):.4f} & {float(r[1])*1e3:.5f} & {float(r[2])*1e3:.5f} & {float(r[3]):.5f}\\\\" for r in sm])
 co = rd('smib_coefficients.csv')
 w('tab_S2.tex', [f"{float(r[0]):.5f} & {float(r[1])*1e4:.4f} & {float(r[2])*1e3:.4f} & {float(r[3]):.5f} & {float(r[4]):.5f}\\\\" for r in co[4:]])
 cd = dict(zip(co[0], fl(co[1])))
 M('SA', cd['A'], '{:.4g}'); M('SB', cd['B'], '{:.4g}'); M('SNU', cd['nu_k'], '{:.4g}')
 last = fl(co[-1]); M('SslopeDev', abs(last[3] / last[4] - 1) * 100, '{:.2f}'); first = fl(co[4]); M('SslopeDevFirst', abs(first[3] / first[4] - 1) * 100, '{:.2f}')
 M('SratioLast', fl(sm[-1])[3], '{:.5f}')
-# Curves: Mishra, network-calibrated, circuit.  columns: dP,delta_Hopf,delta_hom,kappa_Hopf,kappa_hom,ratio,slope,trJ_hom,trJ_hom_over_delta_hom
+# Curves: Mishra, network-calibrated, circuit.  columns: dP,delta_tz,delta_hom,kappa_tz,kappa_hom,ratio,slope,trJ_hom,trJ_hom_over_delta_hom
 pb = {r[0].strip("'"): dict(zip(rd('pullback.csv', False)[0], r)) for r in rd('pullback.csv', False)[1:]}
 for nm, fn, key, tag in (('Mi', 'mishra_curves.csv', 'mishra', 'Mi'), ('Ie', 'mishra_curves_ieee14.csv', 'ieee14', 'Ie'), ('Ci', 'circuit_curves.csv', 'circuit', 'Ci')):
     rows = [fl(r) for r in rd(fn)[1:]]
@@ -41,7 +41,7 @@ for nm, fn, key, tag in (('Mi', 'mishra_curves.csv', 'mishra', 'Mi'), ('Ie', 'mi
 # pullback table
 pr = rd('pullback.csv', False)[1:]
 nice = {"'generator'": 'Generator', "'mishra'": 'Mishra, $k_0=-4$', "'ieee14'": 'Network-calibrated', "'circuit'": 'Circuit'}
-w('tab_PB.tex', [f"{nice[r[0]]} & {float(r[2]):.4g} & {float(r[3]):.4g} & {float(r[5]):.1e} & {float(r[4]):.4g} & {float(r[6]):.4g} & {float(r[7]):.4g} & {float(r[11])/float(r[12]):.4f}\\\\" for r in pr])
+w('tab_PB.tex', [f"{nice[r[0]]} & {float(r[2]):.4g} & {float(r[3]):.4g} & {float(r[5]):.1e} & {float(r[4]):.4g} & {float(r[6]):.4g} & {float(r[7]):.4g} & {float(r[13])/float(r[14]):.4f}\\\\" for r in pr])
 # robustness
 rb = rd('robustness.csv')[1:]
 lab = {'base': 'base circuit', 'series resistance R=2': '$R=2$', 'capacitance c2=0.7': '$g=-x(1+0.7x)$', 'quartic q4=1': '$+x^4$ in $I_D$', 'coupling s=0.5': '$f_1=y(1+0.5x)-I_D$', 'inductor ell=0.8': '$L(1+0.8(i-i_0))$', 'all four': 'all four'}
@@ -67,6 +67,14 @@ per = o['periods']; M('WTtauA', per[0]['T_tau'], '{:.1f}'); M('WTtauB', per[-1][
 w('tab_W.tex', [f"{p['frac']:.2f} & {p['kappa']:.6f} & {p['T_tau']:.2f} & {p['T_DAE']*1e3:.3f}\\\\" for p in per])
 devs.append(abs(last[3] / last[4] - 1) * 100); devs.append(abs(fl(sm[-1])[3] / (6 / 7) - 1) * 100)
 M('AbsMax', max(devs), '{:.2f}')
+import csv as _csv, math as _math
+def _sci(v):
+    e = int(_math.floor(_math.log10(v))); return '$%.1f\\times10^{%d}$' % (v / 10 ** e, e)
+_td = list(_csv.DictReader(open('../results/time_domain_check.csv')))
+M('TdRelMax', max(abs(float(r['rel_diff'])) for r in _td) * 100, '{:.4f}')
+M('TdRelFine', abs(float(_td[-1]['rel_diff'])) * 100, '{:.5f}')
+M('TdClosMax', _sci(max(float(r['closure']) for r in _td)), '{}')
+M('TdMinG', _sci(float(_td[-1]['min_abs_g'])), '{}')
 w('numbers.tex', mac)
 print('tables and numbers written:', len(mac), 'macros')
 # the row files are also exposed as macros (\rowsM, \rowsMi, ...): \input inside a tabular is not reliable in LaTeX
