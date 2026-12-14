@@ -1,0 +1,21 @@
+ok   coefficient of X^2 is 1
+ok   coefficient of X X' is 1
+ok   no other terms
+ok   b1/b2^2 = (mu^2-B^2 delta^2)/(4 mu^2)
+ok   b1 = 0  <=>  mu = B delta
+ok   b1 = -(6/25) b2^2  <=>  mu = 5/7 B delta
+ok   map (delta,mu)->(b1,b2) has rank 1 at 0
+  limit = B + g3*mu
+ok   (tr_s - tr_e)/(2 delta) -> B as (delta,mu) -> 0
+ok   generator: g and f2 = F at omega = 0 do not depend on k
+ok   generator: f1 = -Delta_omega F at omega = 0 (vanishes where F = 0)
+ok   generator: on k = 0, f1 = omega (Delta_omega = 0)
+ok   generator: on k = 0, g = Delta_V does not depend on omega
+ok   Mishra-type: g, F1, F2 at x2 = 0 do not depend on k
+ok   Mishra-type: on k = 0, f1 = F1 is not the frequency (swing structure absent)
+ok   circuit: at a = 0 the point u = 0, i = I_D(0) is an equilibrium on Sigma for every m
+ok   truncated form = family of Azamov et al. under the affine parameter map
+ok   affine parameter map has determinant B^3/(4A^2)
+ok   signed difference 2(a-b) = -B^2 delta/A and beta = -2(b+1) = B mu/A
+ok   their m = 2|a-b| equals B^2|delta|/A for B, delta of either sign
+PASS
