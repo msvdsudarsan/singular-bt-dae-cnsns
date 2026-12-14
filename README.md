@@ -19,8 +19,9 @@ bash run_all.sh --with-controls # also checks that each negative control is reje
 
 | Script | What it produces |
 |---|---|
-| `check_formulas.py`, `proof_checks.py` | symbolic and quadrature checks of the coefficients A, B and of the Melnikov ratio −5/7 |
+| `check_formulas.py`, `proof_checks.py`, `monotone_ratio_check.py` | symbolic and quadrature checks of the coefficients A, B, of the Melnikov ratio −5/7 and of the monotone ratio of Lemma 2 |
 | `lyapunov_check.py` | first Lyapunov coefficient and amplitude drift at the centre of the rescaled system |
+| `structure_checks.py` | the fold of the parameter plane onto the classical normal form, the equivalence of the truncated reduced equation with the quadratic family of Azamov et al. (J. Dyn. Control Syst. 32 (2026) 37), the trace characterisation of B, and the structural facts behind Corollary 1 in the application models |
 | `run_smib.py`, `run_mishra.py` (`MODEL=ieee14`), `run_circuit.py`, `run_modelM.py` | the four test models |
 | `run_robust.py` | robustness over parameter cases |
 | `pullback.py` | conditions (C1)–(C3) of the pullback to a physical parameter |
@@ -32,7 +33,7 @@ The network data of the IEEE 14-bus case used for the calibrated equivalent are 
 
 ## Citation
 
-See `CITATION.cff`. A version DOI will be added here after the first archived release.
+See `CITATION.cff`. An earlier version of this code is archived on Zenodo (https://doi.org/10.5281/zenodo.24729983). The DOI of the version that matches the submitted paper will be added here after it is archived.
 
 ## Authors
 
