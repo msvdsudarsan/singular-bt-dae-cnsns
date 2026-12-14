@@ -28,4 +28,5 @@ authors:
     affiliation: "Sri Vasavi Engineering College (Autonomous), Tadepalligudem, India"
 license: MIT
 type: software
+version: "1.2"
 repository-code: "https://github.com/msvdsudarsan/singular-bt-dae-cnsns"
