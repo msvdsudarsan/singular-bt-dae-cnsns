@@ -1,6 +1,6 @@
 # Code, data and results: nilpotent singular saddle-node in planar quasilinear DAEs
 
-This repository holds the Python code, numerical data and logs that regenerate every table and figure of the paper "Nilpotent singular saddle-node in planar quasilinear differential-algebraic equations: Bogdanov–Takens-type reduction and voltage-collapse oscillations" by Sri Venkata Durga Sudarsan Madhyannapu, Swetha Lanka, Venkata Subrahmanyam Sajja, Moganti Satya Suresh, Kankipati Subbarao and D. R. Krishna Thippisetti (submitted to Communications in Nonlinear Science and Numerical Simulation).
+This repository holds the Python code, numerical data and logs that regenerate every table and figure of the paper "Nilpotent singular saddle-node in planar quasilinear differential-algebraic equations: Bogdanov–Takens-type reduction and voltage-collapse oscillations" by Sri Venkata Durga Sudarsan Madhyannapu, Swetha Lanka, Venkata Subrahmanyam Sajja, Moganti Satya Suresh, Kankipati Subbarao and D. R. Krishna Thippisetti (prepared for submission to Communications in Nonlinear Science and Numerical Simulation).
 
 - `code/` – scripts (Python 3.13 with the packages pinned in `requirements.txt`).
 - `results/` – CSV and JSON files, table fragments, step logs and the clean-run record (`clean_run.log`; `results/SHA256SUMS.txt` lists the result files only). `MANIFEST_SHA256.txt` in the repository root lists the SHA-256 hash of every file of the package except itself; check with `sha256sum -c MANIFEST_SHA256.txt`.
@@ -33,7 +33,7 @@ The network data of the IEEE 14-bus case used for the calibrated equivalent are 
 
 ## Citation
 
-See `CITATION.cff`. An earlier version of this code is archived on Zenodo (https://doi.org/10.5281/zenodo.24729983). The DOI of the version that matches the submitted paper will be added here after it is archived.
+See `CITATION.cff`. An earlier version of this code is archived on Zenodo (https://doi.org/10.5281/zenodo.24729983). The DOI of the version that matches the paper will be added here after it is archived.
 
 ## Authors
 
