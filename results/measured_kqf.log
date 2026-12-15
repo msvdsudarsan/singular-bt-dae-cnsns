@@ -1,0 +1,6 @@
+dP= -0.0080 V_e=0.42215 Q_L=0.53564 Kqf window [-1.4208, -1.2141] inside measured range: True
+dP= -0.0040 V_e=0.42612 Q_L=0.53632 Kqf window [-0.7256, -0.6209] inside measured range: True
+dP= -0.0020 V_e=0.42820 Q_L=0.53667 Kqf window [-0.3671, -0.3143] inside measured range: True
+dP= -0.0010 V_e=0.42926 Q_L=0.53685 Kqf window [-0.1847, -0.1582] inside measured range: True
+dP= -0.0005 V_e=0.42979 Q_L=0.53694 Kqf window [-0.0926, -0.0794] inside measured range: True
+PASS
