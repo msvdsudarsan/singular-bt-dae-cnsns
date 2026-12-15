@@ -24,6 +24,7 @@ bash run_all.sh --with-controls # also checks that each negative control is reje
 | `structure_checks.py` | the fold of the parameter plane onto the classical normal form, the equivalence of the truncated reduced equation with the quadratic family of Azamov et al. (J. Dyn. Control Syst. 32 (2026) 37), the trace characterisation of B, and the structural facts behind Corollary 1 in the application models |
 | `run_smib.py`, `run_mishra.py` (`MODEL=ieee14`), `run_circuit.py`, `run_modelM.py` | the four test models |
 | `run_robust.py` | robustness over parameter cases |
+| `measured_kqf.py` | converts the oscillation window of the stylised generator into the dimensionless sensitivity K_qf and checks it against the range −3.1 to 6.6 measured on household appliances by Geis-Schroer et al. (IEEE Trans. Ind. Appl. 60 (2024) 9184–9194) |
 | `pullback.py` | conditions (C1)–(C3) of the pullback to a physical parameter |
 | `worked_example.py` | the worked example of the paper |
 | `time_domain_check.py` | integrates the worked-example cycles directly in DAE time and compares the period with the desingularised value |
