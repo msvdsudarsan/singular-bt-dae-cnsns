@@ -1,14 +1,14 @@
-=== generator: first-order tz slope  2026-12-14T17:04:45Z
+=== generator: first-order tz slope  2026-12-15T18:51:28Z
 dP= -0.00200 delta=1.0678e-03 ktz/delta=-0.58722 predicted 2B/nu_k=-0.58571
 dP= -0.00100 delta=5.3805e-04 ktz/delta=-0.58646 predicted 2B/nu_k=-0.58571
 dP= -0.00050 delta=2.7009e-04 ktz/delta=-0.58608 predicted 2B/nu_k=-0.58571
 dP= -0.00025 delta=1.3531e-04 ktz/delta=-0.58590 predicted 2B/nu_k=-0.58571
 PASS
-=== proof checks (Melnikov ratio, coefficient B)  2026-12-14T17:04:49Z
+=== proof checks (Melnikov ratio, coefficient B)  2026-12-15T18:51:37Z
 Melnikov ratio -0.7142857142857143 target -0.7142857142857143 ok
 coefficient B (20 random cases) ok
 PASS
-=== monotone Melnikov ratio lemma  2026-12-14T17:04:52Z
+=== monotone Melnikov ratio lemma  2026-12-15T18:51:41Z
 P near centre (h=-2/3+1e-6): -0.999999874999976128463892050033 (target -1)
 P near loop (h=2/3-1e-6): -0.714288244937345639319931797638 (target -0.7142857142857143)
 strictly increasing on 199 grid points: True
@@ -17,14 +17,14 @@ Riccati residual at h=0.1: 5.90374035894596004710275196263e-18
 min N on grid (must be >0): 0.0199508488079297517417333807983
 centre slope (P+1)/t at t=1e-4: 0.125002387236083104945093995895 (expected 1/8)
 PASS
-=== Lyapunov coefficient at the centre  2026-12-14T17:04:55Z
+=== Lyapunov coefficient at the centre  2026-12-15T18:51:45Z
 l1 = sqrt(2)*chat*epsilon/32 ok
 eps=0.05 r0=0.05: drift/(eps c r^3) = 0.06201  target 0.06250
 eps=0.05 r0=0.1: drift/(eps c r^3) = 0.06157  target 0.06250
 eps=0.02 r0=0.05: drift/(eps c r^3) = 0.06201  target 0.06250
 eps=0.02 r0=0.1: drift/(eps c r^3) = 0.06156  target 0.06250
 PASS
-=== normal-form fold, meaning of B, Corollary 1 structure  2026-12-14T17:04:56Z
+=== normal-form fold, meaning of B, Corollary 1 structure  2026-12-15T18:51:46Z
 ok   coefficient of X^2 is 1
 ok   coefficient of X X' is 1
 ok   no other terms
@@ -46,7 +46,7 @@ ok   affine parameter map has determinant B^3/(4A^2)
 ok   signed difference 2(a-b) = -B^2 delta/A and beta = -2(b+1) = B mu/A
 ok   their m = 2|a-b| equals B^2|delta|/A for B, delta of either sign
 PASS
-=== stylised generator  2026-12-14T17:04:56Z
+=== stylised generator  2026-12-15T18:51:47Z
 dP= -0.0080 ktz=-2.422402e-03 khom=-2.070062e-03 ratio=0.85455 det=6.210
 dP= -0.0040 ktz=-1.238770e-03 khom=-1.060038e-03 ratio=0.85572 det=2.981
 dP= -0.0020 ktz=-6.270432e-04 khom=-5.369950e-04 ratio=0.85639 det=1.458
@@ -54,7 +54,14 @@ dP= -0.0010 ktz=-3.155451e-04 khom=-2.703454e-04 ratio=0.85676 det=0.721
 dP= -0.0005 ktz=-1.582930e-04 khom=-1.356487e-04 ratio=0.85695 det=0.358
 Pnose=0.396746 Vstar=0.430331
 PASS
-=== Mishra model (k0=-4)  2026-12-14T17:06:03Z
+=== stylised generator vs measured Kqf  2026-12-15T18:53:25Z
+dP= -0.0080 V_e=0.42215 Q_L=0.53564 Kqf window [-1.4208, -1.2141] inside measured range: True
+dP= -0.0040 V_e=0.42612 Q_L=0.53632 Kqf window [-0.7256, -0.6209] inside measured range: True
+dP= -0.0020 V_e=0.42820 Q_L=0.53667 Kqf window [-0.3671, -0.3143] inside measured range: True
+dP= -0.0010 V_e=0.42926 Q_L=0.53685 Kqf window [-0.1847, -0.1582] inside measured range: True
+dP= -0.0005 V_e=0.42979 Q_L=0.53694 Kqf window [-0.0926, -0.0794] inside measured range: True
+PASS
+=== Mishra model (k0=-4)  2026-12-15T18:53:26Z
 k0=-4.000000000000 Pnose=0.400000000000 A=35.777088 B=4.000000 nu=-0.447214 f1x=-2.22e-16
 {'dP': -0.008, 'delta_tz': np.float64(0.00224), 'delta_hom': np.float64(0.002238), 'kH': -0.040528, 'kh': -0.034802, 'ratio': 0.85873, 'slope': np.float64(-18.096148), 'trJ_hom': np.float64(-0.002613), 'trJ_over_delta_hom': np.float64(-1.16722)}
 {'dP': -0.004, 'delta_tz': np.float64(0.001119), 'delta_hom': np.float64(0.001119), 'kH': -0.020128, 'kh': -0.017269, 'ratio': 0.857934, 'slope': np.float64(-17.989627), 'trJ_hom': np.float64(-0.001292), 'trJ_over_delta_hom': np.float64(-1.154813)}
@@ -62,7 +69,7 @@ k0=-4.000000000000 Pnose=0.400000000000 A=35.777088 B=4.000000 nu=-0.447214 f1x=
 {'dP': -0.001, 'delta_tz': np.float64(0.00028), 'delta_hom': np.float64(0.00028), 'kH': -0.005008, 'kh': -0.004293, 'ratio': 0.85734, 'slope': np.float64(-17.913309), 'trJ_hom': np.float64(-0.00032), 'trJ_over_delta_hom': np.float64(-1.145805)}
 {'dP': -0.0005, 'delta_tz': np.float64(0.00014), 'delta_hom': np.float64(0.00014), 'kH': -0.002502, 'kh': -0.002145, 'ratio': 0.857241, 'slope': np.float64(-17.900884), 'trJ_hom': np.float64(-0.00016), 'trJ_over_delta_hom': np.float64(-1.144328)}
 PASS
-=== network-calibrated equivalent  2026-12-14T17:07:15Z
+=== network-calibrated equivalent  2026-12-15T18:54:57Z
 k0=-9.484015700406 Pnose=0.474200785020 A=182.117331 B=-22.756818 nu=-0.484630 f1x=0.00e+00
 {'dP': -0.008, 'delta_tz': np.float64(0.000862), 'delta_hom': np.float64(0.000863), 'kH': 0.081209, 'kh': 0.069916, 'ratio': 0.860932, 'slope': np.float64(94.229018), 'trJ_hom': np.float64(0.005567), 'trJ_over_delta_hom': np.float64(6.451264)}
 {'dP': -0.004, 'delta_tz': np.float64(0.000433), 'delta_hom': np.float64(0.000433), 'kH': 0.040737, 'kh': 0.034995, 'ratio': 0.859055, 'slope': np.float64(94.082376), 'trJ_hom': np.float64(0.002806), 'trJ_over_delta_hom': np.float64(6.476743)}
@@ -70,7 +77,7 @@ k0=-9.484015700406 Pnose=0.474200785020 A=182.117331 B=-22.756818 nu=-0.484630 f
 {'dP': -0.001, 'delta_tz': np.float64(0.000109), 'delta_hom': np.float64(0.000109), 'kH': 0.010208, 'kh': 0.008755, 'ratio': 0.857624, 'slope': np.float64(93.958259), 'trJ_hom': np.float64(0.000706), 'trJ_over_delta_hom': np.float64(6.49567)}
 {'dP': -0.0005, 'delta_tz': np.float64(5.4e-05), 'delta_hom': np.float64(5.4e-05), 'kH': 0.005106, 'kh': 0.004378, 'ratio': 0.857384, 'slope': np.float64(93.936383), 'trJ_hom': np.float64(0.000353), 'trJ_over_delta_hom': np.float64(6.498811)}
 PASS
-=== polynomial model (tz, loop, periods)  2026-12-14T17:08:31Z
+=== polynomial model (tz, loop, periods)  2026-12-15T18:56:36Z
 p= 0.2000 qtz=9.500000e-02 qhom=7.985151e-02 tz ratio=1.0139 hom ratio=0.7300
 p= 0.1000 qtz=4.875000e-02 qhom=4.079617e-02 tz ratio=1.0066 hom ratio=0.7218
 p= 0.0500 qtz=2.468750e-02 qhom=2.061570e-02 tz ratio=1.0032 hom ratio=0.7180
@@ -88,7 +95,7 @@ sensitivity eps=1e-08 rtol=1e-12 q_hom=2.0615704177e-02
 sensitivity eps=1e-07 rtol=1e-10 q_hom=2.0615704177e-02
 max relative change of q_hom: 6.46e-12
 PASS
-=== tunnel-diode circuit  2026-12-14T17:16:24Z
+=== tunnel-diode circuit  2026-12-15T19:06:23Z
 a0=0.000000000000 b0=0.000000000000 A=1.000000 B=2.000000 nu=-1.000000
 {'da': -0.02, 'delta_tz': 0.010323, 'delta_hom': 0.010258, 'bH': -0.041804, 'bh': -0.035603, 'ratio': 0.851661, 'slope': -4.049551, 'trJ_hom': -0.005935, 'trJ_over_delta_hom': -0.578556}
 {'da': -0.01, 'delta_tz': 0.005078, 'delta_hom': 0.005063, 'bH': -0.020435, 'bh': -0.017463, 'ratio': 0.854553, 'slope': -4.024373, 'trJ_hom': -0.002911, 'trJ_over_delta_hom': -0.574936}
@@ -96,7 +103,7 @@ a0=0.000000000000 b0=0.000000000000 A=1.000000 B=2.000000 nu=-1.000000
 {'da': -0.0025, 'delta_tz': 0.001255, 'delta_hom': 0.001254, 'bH': -0.005026, 'bh': -0.004305, 'ratio': 0.856521, 'slope': -4.006023, 'trJ_hom': -0.000718, 'trJ_over_delta_hom': -0.572295}
 {'da': -0.00125, 'delta_tz': 0.000626, 'delta_hom': 0.000626, 'bH': -0.002507, 'bh': -0.002148, 'ratio': 0.856834, 'slope': -4.003006, 'trJ_hom': -0.000358, 'trJ_over_delta_hom': -0.571861}
 PASS
-=== robustness cases  2026-12-14T17:17:56Z
+=== robustness cases  2026-12-15T19:08:19Z
 base A=1.0000 B=2.0000 nu=-1.0000 delta_tz [np.float64(0.005078), np.float64(0.002519), np.float64(0.001255)] orders(slope,ratio,trace) [1.0, 1.021, 1.002]
 capacitance c2=0.7 A=1.0000 B=2.0000 nu=-1.0000 delta_tz [np.float64(0.005077), np.float64(0.002519), np.float64(0.001255)] orders(slope,ratio,trace) [1.0, 1.018, 1.02]
 quartic q4=1 A=1.0000 B=2.0000 nu=-1.0000 delta_tz [np.float64(0.005078), np.float64(0.002519), np.float64(0.001255)] orders(slope,ratio,trace) [0.981, 1.023, 0.993]
@@ -105,13 +112,13 @@ inductor ell=0.8 A=1.0000 B=2.0000 nu=-1.0000 delta_tz [np.float64(0.005078), np
 series resistance R=2 A=1.0000 B=3.0000 nu=-1.0000 delta_tz [np.float64(0.00528), np.float64(0.002566), np.float64(0.001266)] orders(slope,ratio,trace) [1.0, 1.054, 1.006]
 all four A=1.0000 B=2.0000 nu=-1.0000 delta_tz [np.float64(0.005077), np.float64(0.002519), np.float64(0.001255)] orders(slope,ratio,trace) [1.101, 1.023, 1.019]
 PASS
-=== pullback conditions C1-C3  2026-12-14T17:24:06Z
+=== pullback conditions C1-C3  2026-12-15T19:16:15Z
 {'model': 'generator', 'A': 656.98775087, 'B': 35.63016339, 'nu': -121.66439831, 'delta_P': -0.54232373, 'delta_kappa': -0.0, 'mu_P': 19.32312016, 'mu_kappa': -121.67462027, 'C1_rel': 1e-08, 'C2_rel': 1.92e-06, 'C3_rel': 8.402e-05, 'C2_prev': 7.64e-06, 'C3_prev': 0.00016804, 'tr_over_delta_at_k0': -71.39508346, 'minus2B': -71.26032679, 'ok': True}
 {'model': 'mishra', 'A': 35.77708764, 'B': 4.0, 'nu': -0.4472136, 'delta_P': -0.2795085, 'delta_kappa': -9.3e-07, 'mu_P': 1.11803242, 'mu_kappa': -0.44725459, 'C1_rel': 3.33e-06, 'C2_rel': 1.4e-06, 'C3_rel': 9.167e-05, 'C2_prev': 5.59e-06, 'C3_prev': 0.00018333, 'tr_over_delta_at_k0': -8.01754265, 'minus2B': -8.0, 'ok': True}
 {'model': 'ieee14', 'A': 182.11733071, 'B': -22.75681803, 'nu': -0.48463015, 'delta_P': -0.10878457, 'delta_kappa': -4.3e-07, 'mu_P': -2.47559062, 'mu_kappa': -0.48465444, 'C1_rel': 3.95e-06, 'C2_rel': 4e-08, 'C3_rel': 5.011e-05, 'C2_prev': 1.5e-07, 'C3_prev': 0.00010022, 'tr_over_delta_at_k0': 45.54492128, 'minus2B': 45.51363605, 'ok': True}
 {'model': 'circuit', 'A': 1.0, 'B': 2.0, 'nu': -1.0, 'delta_P': -0.49999996, 'delta_kappa': -8.333e-05, 'mu_P': 1.00000096, 'mu_kappa': -0.99983333, 'C1_rel': 0.00016667, 'C2_rel': 1.05e-06, 'C3_rel': 0.00016667, 'C2_prev': 4.19e-06, 'C3_prev': 0.00033333, 'tr_over_delta_at_k0': -4.0011997, 'minus2B': -4.0, 'ok': True}
 PASS
-=== worked example  2026-12-14T17:24:11Z
+=== worked example  2026-12-15T19:16:20Z
 err_kH -0.0003677243461929214
 err_kh -8.673349348109483e-05
 ratio 0.8573837950439137
@@ -214,14 +221,14 @@ err_window -0.0020536694624639917
 }
 {'seed=1e-07,rtol=1e-12': 0.00437798000278633, 'seed=1e-08,rtol=1e-12': 0.0043779800045449235, 'seed=1e-06,rtol=1e-12': 0.004377984359914322, 'seed=1e-07,rtol=1e-10': 0.004377980000928261}
 PASS
-=== time-domain check of the DAE period  2026-12-14T17:24:34Z
+=== time-domain check of the DAE period  2026-12-15T19:16:49Z
 f=0.5: sgn g=+1  T_t=0.09356022  T_DAE=0.09355313  rel.diff=+7.59e-05  closure=3.8e-07  min|g| on cycle=6.631e-04
 f=0.1: sgn g=+1  T_t=0.09229646  T_DAE=0.09229425  rel.diff=+2.40e-05  closure=2.7e-08  min|g| on cycle=2.232e-04
 f=0.01: sgn g=+1  T_t=0.09197581  T_DAE=0.09197575  rel.diff=+7.27e-07  closure=9.2e-10  min|g| on cycle=5.381e-05
 PASS
-=== tables  2026-12-14T17:24:37Z
+=== tables  2026-12-15T19:16:52Z
 tables and numbers written: 80 macros
-=== figures  2026-12-14T17:24:37Z
+=== figures  2026-12-15T19:16:53Z
 ok
 control rejected as required (validation FAIL, exit 1): check_formulas.py --control
 control rejected as required (validation FAIL, exit 1): proof_checks.py --control
@@ -230,6 +237,7 @@ control rejected as required (validation FAIL, exit 1): lyapunov_check.py --cont
 control rejected as required (validation FAIL, exit 1): structure_checks.py --control
 control rejected as required (validation FAIL, exit 1): run_mishra.py --control
 control rejected as required (validation FAIL, exit 1): run_smib.py --control
+control rejected as required (validation FAIL, exit 1): measured_kqf.py --control
 control rejected as required (validation FAIL, exit 1): run_modelM.py --control
 control rejected as required (validation FAIL, exit 1): run_circuit.py --control
 control rejected as required (validation FAIL, exit 1): run_robust.py --control
