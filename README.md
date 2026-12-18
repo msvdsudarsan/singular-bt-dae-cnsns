@@ -34,7 +34,7 @@ The network data of the IEEE 14-bus case used for the calibrated equivalent are 
 
 ## Citation
 
-See `CITATION.cff`. Version 1.0 of this code is archived on Zenodo (https://doi.org/10.5281/zenodo.24729983); later versions are listed on that record. The version that matches the paper is 1.2; its DOI will be added here after it is archived.
+See `CITATION.cff`. Version 1.0 of this code is archived on Zenodo (https://doi.org/10.5281/zenodo.24729983); later versions are listed on that record. The version that matches the paper is 1.2, archived on Zenodo with DOI [10.5281/zenodo.25386633](https://doi.org/10.5281/zenodo.25386633).
 
 ## Authors
 
